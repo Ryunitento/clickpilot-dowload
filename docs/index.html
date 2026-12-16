@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClickPilot — ออโต้คลิกที่วาดเส้นแล้วลากตามให้</title>
+<meta name="description" content="ดาวน์โหลด ClickPilot ออโต้คลิกสำหรับ Android และ Windows ตั้งความเร็วได้ถึง 0.01 วินาที วาดเส้นโค้งแล้วให้ลากตามอัตโนมัติ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#06121f; --mid:#0b2540; --card:#0f2d4a; --line:#1d4468;
+  --sky:#7dd3fc; --ring:#0284c7; --ice:#e0f2fe; --navy:#0c4a6e; --muted:#8fb4d6; --ok:#34d399;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ice);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.hero{background:radial-gradient(1200px 520px at 75% -10%,#13406a 0%,transparent 60%),linear-gradient(180deg,var(--mid),var(--deep));padding:56px 0 24px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--sky);font-size:20px;margin-bottom:22px}
+h1{font-size:clamp(30px,5.4vw,50px);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:17px;max-width:30em;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;flex-direction:column;gap:2px;padding:13px 22px;border-radius:16px;text-decoration:none;font-weight:700;border:2px solid transparent;min-width:210px}
+.btn small{font-weight:400;font-size:12.5px;opacity:.85}
+.btn.main{background:var(--sky);color:var(--navy)}
+.btn.alt{background:transparent;border-color:var(--line);color:var(--ice)}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.demo{background:rgba(125,211,252,.06);border:1px solid var(--line);border-radius:28px;padding:10px}
+.demo svg{display:block;width:100%;height:auto}
+.demo p{margin:4px 10px 8px;font-size:13px;color:var(--muted)}
+section{padding:44px 0}
+h2{font-size:26px;margin:0 0 18px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card.hl{border-color:var(--sky);box-shadow:0 0 0 3px rgba(125,211,252,.18)}
+.card h3{margin:0 0 4px;font-size:21px}
+.card .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.card ol{padding-left:20px;margin:16px 0 0;color:#cfe6f8;font-size:15px}
+.card li{margin:6px 0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat div{padding:18px;border-radius:18px;background:rgba(15,45,74,.6);border:1px solid var(--line)}
+.feat b{display:block;margin-bottom:4px;color:var(--sky)}
+.feat span{color:#cfe6f8;font-size:14.5px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:500}
+details p{color:#cfe6f8;margin:10px 0 0;font-size:15px}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.note{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#3a2a05;color:#fde68a;font-size:14px}
+@media (max-width:760px){
+  .hero .wrap,.dl,.feat{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="#7dd3fc" fill-opacity=".6" stroke="#0284c7" stroke-width="2.5"/><circle cx="15" cy="15" r="5.5" fill="#0c4a6e"/></svg>
+        ClickPilot
+      </div>
+      <h1>วาดเส้นหนึ่งครั้ง แล้วให้มันลากตามให้ซ้ำ ๆ</h1>
+      <p class="lead">ออโต้คลิกที่ตั้งความเร็วได้ตั้งแต่ 0.01 วินาที วางปุ่มใสบนหน้าจอได้หลายจุด และลากตามเส้นโค้งได้ยาวเท่าไหร่ก็ได้</p>
+      <div class="cta">
+        <a class="btn main" id="heroPrimary" href="#download">ดาวน์โหลด<small id="heroSub">เลือกเครื่องของคุณ</small></a>
+        <a class="btn alt" href="#how">ดูวิธีติดตั้ง</a>
+      </div>
+      <div class="note" id="note"></div>
+    </div>
+    <div class="demo">
+      <svg viewBox="0 0 400 300" role="img" aria-label="ภาพจำลองปุ่มวงกลมสีฟ้าใสที่วิ่งตามเส้นโค้ง">
+        <defs>
+          <path id="curve" d="M70 235 C 90 60, 200 60, 215 170 S 330 270, 335 70"/>
+        </defs>
+        <rect width="400" height="300" rx="20" fill="#08203a"/>
+        <use href="#curve" fill="none" stroke="#0284c7" stroke-width="14" stroke-linecap="round"/>
+        <use href="#curve" fill="none" stroke="#7dd3fc" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="335" cy="70" r="12" fill="#e0f2fe" fill-opacity=".7" stroke="#0284c7" stroke-width="3"/>
+        <circle cx="70" cy="235" r="17" fill="#0c4a6e" stroke="#e0f2fe" stroke-width="3"/>
+        <text x="70" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1</text>
+        <g id="follower">
+          <circle r="26" fill="#7dd3fc" fill-opacity=".55" stroke="#0284c7" stroke-width="3.5"/>
+          <circle r="18" fill="none" stroke="#e0f2fe" stroke-width="1.6"/>
+          <circle r="9" fill="#0c4a6e"/>
+          <animateMotion id="mot" dur="3.6s" repeatCount="indefinite" calcMode="linear"><mpath href="#curve"/></animateMotion>
+        </g>
+      </svg>
+      <p>ปุ่มใสวิ่งไปตามเส้นที่วาดไว้ ให้เห็นว่าลากไกลแค่ไหน</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="download">
+  <div class="wrap">
+    <h2>ดาวน์โหลด</h2>
+    <div class="dl">
+      <article class="card" id="cardAndroid">
+        <h3>Android</h3>
+        <p class="sub">ไฟล์ .apk · ใช้ Android 7.0 ขึ้นไป</p>
+        <a class="btn main" id="apk" href="#">ดาวน์โหลด ClickPilot.apk<small>ติดตั้งตรงลงมือถือ</small></a>
+        <ol>
+          <li>เปิดหน้านี้ในมือถือ แล้วกดดาวน์โหลด</li>
+          <li>เปิดไฟล์ที่โหลดมา กด "ติดตั้ง" (ถ้าเครื่องถาม ให้อนุญาตติดตั้งจากเบราว์เซอร์นี้)</li>
+          <li>เปิดแอป ClickPilot แล้วกด "เปิดการตั้งค่า Accessibility" → เลือก ClickPilot → เปิดใช้งาน</li>
+          <li>กลับมาจะมีแผงลอยบนหน้าจอ กด ⚙ เพื่อเพิ่มปุ่ม แล้วกด ▶ เริ่ม</li>
+        </ol>
+      </article>
+      <article class="card" id="cardWindows">
+        <h3>Windows</h3>
+        <p class="sub">ไฟล์ .exe · ไม่ต้องติดตั้ง Python</p>
+        <a class="btn main" id="exe" href="#">ดาวน์โหลด ClickPilot.exe<small>ดับเบิลคลิกเพื่อเปิดใช้งาน</small></a>
+        <ol>
+          <li>ดาวน์โหลดไฟล์ แล้วดับเบิลคลิกเพื่อเปิด</li>
+          <li>ถ้า Windows ขึ้นหน้าจอสีฟ้า ให้กด "ข้อมูลเพิ่มเติม" แล้วกด "เรียกใช้ต่อไป"</li>
+          <li>วางปุ่มวงกลมไว้ตรงจุดที่ต้องการ ตั้งความเร็ว แล้วกด F6 เพื่อเริ่ม F7 เพื่อหยุด</li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>ทำอะไรได้บ้าง</h2>
+    <div class="feat">
+      <div><b>ความเร็วตามใจ</b><span>เร็วสุด 0.01 วินาที ช้าสุดกี่วินาทีหรือกี่นาทีก็ตั้งได้</span></div>
+      <div><b>แตะ กดค้าง ลาก</b><span>วางปุ่มได้หลายจุด ลากตรงหรือวาดเส้นโค้งได้ไม่จำกัดความยาว</span></div>
+      <div><b>ไม่บังสายตา</b><span>ปุ่มเป็นสีฟ้าใส มีเลขกำกับ และบอกความยาวของเส้นลากเป็นพิกเซล</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>คำถามที่พบบ่อย</h2>
+    <details>
+      <summary>Android ขึ้นว่า "การตั้งค่าที่ถูกจำกัด" เปิดบริการไม่ได้</summary>
+      <p>เกิดกับแอปที่ติดตั้งนอก Play Store บน Android 13 ขึ้นไป ให้ไปที่ ตั้งค่า → แอป → ClickPilot → จุดสามจุดมุมขวาบน → "อนุญาตการตั้งค่าที่ถูกจำกัด" แล้วกลับไปเปิด Accessibility อีกครั้ง</p>
+    </details>
+    <details>
+      <summary>ทำไมแอปต้องขอสิทธิ์ Accessibility</summary>
+      <p>Android อนุญาตให้แอปแตะหรือลากหน้าจอแทนนิ้วได้ผ่านสิทธิ์นี้เท่านั้น ClickPilot ใช้เพื่อแตะตามปุ่มที่คุณวางไว้ ไม่ได้อ่านเนื้อหาในหน้าจอ และไม่ได้ส่งข้อมูลออกจากเครื่อง</p>
+    </details>
+    <details>
+      <summary>ตั้ง 0.01 วินาทีแล้วไม่เร็วขนาดนั้น</summary>
+      <p>ความเร็วจริงขึ้นกับเครื่องและแอปปลายทาง มือถือส่วนใหญ่รับการแตะได้ราว 20–50 ครั้งต่อวินาที บน Windows ทำได้ใกล้ 100 ครั้งต่อวินาที</p>
+    </details>
+    <details>
+      <summary>ใช้กับ iPhone ได้ไหม</summary>
+      <p>ไม่ได้ iOS ไม่อนุญาตให้แอปสั่งแตะหน้าจอแทนแอปอื่น</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">ใช้อย่างรับผิดชอบ และอย่าใช้ในเกมหรือบริการที่ห้ามใช้ออโต้คลิก · ซอร์สโค้ดอยู่บน <a id="repoLink" href="#">GitHub</a></div>
+</footer>
+
+<script>
+(function(){
+  // หา owner/repo จากที่อยู่ของหน้านี้ (owner.github.io/repo/) ถ้าเปิดจากที่อื่นให้แก้ 2 ค่านี้
+  var OWNER = "", REPO = "";
+  var host = location.hostname;
+  if (host.endsWith(".github.io")) {
+    OWNER = host.split(".")[0];
+    REPO = location.pathname.split("/").filter(Boolean)[0] || (OWNER + ".github.io");
+  }
+  var note = document.getElementById("note");
+  if (!OWNER || !REPO) {
+    note.style.display = "block";
+    note.textContent = "หน้านี้ยังไม่รู้ว่าอยู่รีโปไหน: เปิดผ่าน GitHub Pages หรือแก้ค่า OWNER และ REPO ในไฟล์ docs/index.html";
+  }
+  var base = "https://github.com/" + OWNER + "/" + REPO + "/releases/latest/download/";
+  var apk = document.getElementById("apk"), exe = document.getElementById("exe");
+  if (OWNER && REPO) {
+    apk.href = base + "ClickPilot.apk";
+    exe.href = base + "ClickPilot.exe";
+    document.getElementById("repoLink").href = "https://github.com/" + OWNER + "/" + REPO;
+  }
+  var ua = navigator.userAgent, p = document.getElementById("heroPrimary"), s = document.getElementById("heroSub");
+  var target = null;
+  if (/Android/i.test(ua)) { target = "cardAndroid"; p.firstChild.nodeValue = "ดาวน์โหลดสำหรับ Android"; s.textContent = "ClickPilot.apk"; if (OWNER) p.href = apk.href; }
+  else if (/Windows/i.test(ua)) { target = "cardWindows"; p.firstChild.nodeValue = "ดาวน์โหลดสำหรับ Windows"; s.textContent = "ClickPilot.exe"; if (OWNER) p.href = exe.href; }
+  if (target) document.getElementById(target).classList.add("hl");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var m = document.getElementById("mot"); if (m) m.remove();
+    document.getElementById("follower").setAttribute("transform", "translate(215 170)");
+  }
+})();
+</script>
+</body>
+</html>
