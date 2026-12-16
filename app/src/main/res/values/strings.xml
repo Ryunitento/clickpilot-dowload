@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClickPilot</string>
+    <string name="service_desc">ใช้แตะ กดค้าง และลากบนหน้าจอแทนนิ้วของคุณ ตามปุ่มที่คุณวางไว้เท่านั้น</string>
+</resources>
