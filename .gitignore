@@ -1,5 +1,5 @@
-__pycache__/
-*.pyc
+.gradle/
 build/
-dist/
-*.spec
+local.properties
+.idea/
+*.iml
